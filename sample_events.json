@@ -1,0 +1,170 @@
+{
+  "_note": "Synthetic sample data. Kafka key for all events of a customer: tenant_id|customer_id.",
+  "kafka_contract": {
+    "input_topic": {
+      "name": "crm.contact.events.v1",
+      "partitions": 48,
+      "replication_factor": 3,
+      "retention": "7d",
+      "key": "tenant-017|C123",
+      "headers": [
+        "traceparent (W3C)",
+        "schema-id",
+        "content-type=application/json"
+      ]
+    },
+    "result_topic": {
+      "name": "contact.delivery.results.v1",
+      "key": "tenant-017|C123"
+    },
+    "dlq_topic": {
+      "name": "contact.events.dlq.v1",
+      "key": "tenant-017|C123",
+      "retention": "14d",
+      "encrypted": true
+    },
+    "hold_topic": {
+      "name": "contact.events.hold.v1",
+      "partitions": 48,
+      "key": "tenant-017|C123",
+      "retention": "14d"
+    },
+    "result_statuses": [
+      "ACCEPTED_BY_PROVIDER",
+      "FAILED_TERMINAL",
+      "CONSENT_BLOCKED",
+      "EXPIRED",
+      "HELD",
+      "SKIPPED_APPROVED"
+    ]
+  },
+  "delivery_state_C123_after_E3": {
+    "pk": "tenant-017|C123",
+    "last_seq": 1,
+    "state": "QUARANTINED",
+    "blocked_seq": 2,
+    "reason_code": "VALIDATION_MISSING_PARAMETER",
+    "quarantined_at": "2026-12-08T09:14:06.050Z",
+    "held_count": 1,
+    "hold_first_offset": {
+      "partition": 17,
+      "offset": 311
+    },
+    "states": [
+      "ACTIVE",
+      "QUARANTINED",
+      "DRAINING"
+    ],
+    "updated_at": "2026-12-08T09:14:06.390Z"
+  },
+  "input_event": {
+    "schema_version": "1.0",
+    "event_id": "01JEV7K2M4Q8R5T9X3B6N1C0AA",
+    "event_revision": 1,
+    "event_type": "contact.requested",
+    "tenant_id": "tenant-017",
+    "customer_id": "C123",
+    "customer_seq": 1,
+    "occurred_at": "2026-12-08T09:14:03.120Z",
+    "published_at": "2026-12-08T09:14:03.410Z",
+    "expires_at": "2026-12-09T09:14:03Z",
+    "producer": "crm-contact-service",
+    "correlation_id": "7c1d9a52-3f0e-4c8b-9e6a-2b5f1d0a8e44",
+    "payload": {
+      "template_id": "appt_reminder_v3",
+      "channel": "SMS",
+      "consent": {
+        "status": "GRANTED",
+        "captured_at": "2026-06-14T10:02:00Z",
+        "source": "web_form"
+      },
+      "parameters": {
+        "first_name": "Asha",
+        "appointment_time": "2026-12-10T15:30:00+05:30"
+      }
+    }
+  },
+  "delivery_result_accepted": {
+    "schema_version": "1.0",
+    "result_id": "res_3fa9c1d27b5e4a10",
+    "event_id": "01JEV7K2M4Q8R5T9X3B6N1C0AA",
+    "event_revision": 1,
+    "tenant_id": "tenant-017",
+    "customer_id": "C123",
+    "customer_seq": 1,
+    "status": "ACCEPTED_BY_PROVIDER",
+    "reason_code": null,
+    "attempts": 2,
+    "provider": {
+      "name": "msg-provider",
+      "http_status": 202,
+      "message_id": "pm_88f31c",
+      "request_id": "req_5a91"
+    },
+    "possible_duplicate": false,
+    "received_at": "2026-12-08T09:14:03.980Z",
+    "completed_at": "2026-12-08T09:14:05.310Z",
+    "latency_ms": 1330,
+    "source": {
+      "topic": "crm.contact.events.v1",
+      "partition": 17,
+      "offset": 98234112
+    },
+    "replay_id": null,
+    "adapter_version": "1.4.0",
+    "correlation_id": "7c1d9a52-3f0e-4c8b-9e6a-2b5f1d0a8e44"
+  },
+  "delivery_result_failed_e2": {
+    "schema_version": "1.0",
+    "result_id": "res_91be0c4477d2f8a3",
+    "event_id": "01JEV7K2M4Q8R5T9X3B6N1C0AB",
+    "event_revision": 1,
+    "tenant_id": "tenant-017",
+    "customer_id": "C123",
+    "customer_seq": 2,
+    "status": "FAILED_TERMINAL",
+    "reason_code": "VALIDATION_MISSING_PARAMETER",
+    "reason_detail": "appointment_time required by appt_reminder_v3",
+    "attempts": 1,
+    "dlq_ref": {
+      "topic": "contact.events.dlq.v1",
+      "partition": 5,
+      "offset": 4410
+    },
+    "customer_quarantined": true,
+    "blocked_seq": 2,
+    "completed_at": "2026-12-08T09:14:06.050Z",
+    "source": {
+      "topic": "crm.contact.events.v1",
+      "partition": 17,
+      "offset": 98234119
+    },
+    "adapter_version": "1.4.0",
+    "correlation_id": "0e4b7f10-6a21-47d3-8c5b-91d2a6f3c7b8"
+  },
+  "delivery_result_held_e3": {
+    "schema_version": "1.0",
+    "result_id": "res_c6d20e9a1f3b7745",
+    "event_id": "01JEV7K2M4Q8R5T9X3B6N1C0AC",
+    "event_revision": 1,
+    "tenant_id": "tenant-017",
+    "customer_id": "C123",
+    "customer_seq": 3,
+    "status": "HELD",
+    "reason_code": "HELD_BEHIND_QUARANTINE",
+    "blocked_seq": 2,
+    "hold_ref": {
+      "topic": "contact.events.hold.v1",
+      "partition": 17,
+      "offset": 311
+    },
+    "completed_at": "2026-12-08T09:14:06.390Z",
+    "source": {
+      "topic": "crm.contact.events.v1",
+      "partition": 17,
+      "offset": 98234131
+    },
+    "adapter_version": "1.4.0",
+    "correlation_id": "5d9a3c82-1b7e-4f06-a2d4-6c8e0b1f9a37"
+  }
+}
